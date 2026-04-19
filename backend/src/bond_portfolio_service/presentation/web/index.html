@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bond Desk Terminal</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <!-- Live Ticker Bar -->
+      <div class="ticker-bar" id="tickerBar" aria-label="Live market data">
+        <div class="ticker-content" id="tickerContent">
+          <span class="ticker-item">LIVE</span>
+          <span class="ticker-item positive">USD/RUB 92.45 <span class="ticker-change">+0.12%</span></span>
+          <span class="ticker-item negative">EUR/RUB 98.75 <span class="ticker-change">-0.28%</span></span>
+          <span class="ticker-item positive">RGBI 47.00 <span class="ticker-change">+0.00%</span></span>
+          <span class="ticker-item">MOEX 2,847.32</span>
+          <span class="ticker-item positive">OFZ 26233 102.45 <span class="ticker-change">+0.15%</span></span>
+          <span class="ticker-item negative">GAZP 174.20 <span class="ticker-change">-1.24%</span></span>
+          <span class="ticker-item positive">SBER 285.60 <span class="ticker-change">+0.85%</span></span>
+        </div>
+      </div>
+
+      <header class="global-header">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <div>
+            <strong>Bond Desk</strong>
+            <span>Yield intelligence terminal</span>
+          </div>
+        </div>
+
+        <nav class="header-nav" aria-label="Основная навигация">
+          <button id="dashboardTab" class="btn btn-ghost active-tab" type="button">Кабинет</button>
+          <button id="builderTab" class="btn btn-ghost" type="button">Подбор</button>
+          <button id="catalogTab" class="btn btn-ghost" type="button">Каталог</button>
+        </nav>
+
+        <div class="header-actions">
+          <button id="headerImportButton" class="btn btn-ghost" type="button">Импорт из брокера</button>
+          <div class="status-stack">
+            <span class="status-label">API</span>
+            <div class="status ok" id="statusBadge">онлайн</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <section id="dashboardView" class="view-section dashboard-page">
+          <!-- Hero Section - Portfolio Status -->
+          <section class="hero-section">
+            <div class="hero-header">
+              <div>
+                <h1 class="text-3xl">Портфель</h1>
+                <p class="text-secondary">Текущее состояние и ключевые метрики</p>
+              </div>
+            </div>
+            
+            <div class="metrics-primary">
+              <div class="metric-primary">
+                <span class="metric-label">Стоимость портфеля</span>
+                <strong id="heroTotalValue" class="metric-value text-4xl">—</strong>
+                <span class="metric-note text-tertiary">Рыночная оценка</span>
+              </div>
+              <div class="metric-primary">
+                <span class="metric-label">Net доходность</span>
+                <strong id="heroNetYield" class="metric-value text-4xl">—</strong>
+                <span class="metric-note text-tertiary">После налогов и комиссий</span>
+              </div>
+              <div class="metric-primary">
+                <span class="metric-label">Duration</span>
+                <strong id="heroDuration" class="metric-value text-4xl">—</strong>
+                <span class="metric-note text-tertiary">Процентный риск</span>
+              </div>
+              <div class="metric-primary">
+                <span class="metric-label">Ближайшая выплата</span>
+                <strong id="stripEventsValue" class="metric-value text-4xl">—</strong>
+                <span id="stripEventsNote" class="metric-note text-tertiary">Следующий купон</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- What needs attention -->
+          <section class="section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Что требует внимания</h2>
+                <p class="section-subtitle">Важные события и риски</p>
+              </div>
+            </div>
+            <div id="notificationInbox" class="alert-list"></div>
+          </section>
+
+          <!-- Action cards - What can be done -->
+          <section class="section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Что можно сделать</h2>
+                <p class="section-subtitle">Рекомендуемые действия</p>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="action-card" id="actionReduceRisk">
+                <div class="action-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <h3 class="action-title">Снизить риск</h3>
+                <p class="action-description">Заменить низкорейтинговые бумаги на более надежные</p>
+              </div>
+              <div class="action-card" id="actionIncreaseLiquidity">
+                <div class="action-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                  </svg>
+                </div>
+                <h3 class="action-title">Повысить ликвидность</h3>
+                <p class="action-description">Добавить более ликвидные облигации в портфель</p>
+              </div>
+              <div class="action-card" id="actionImproveYield">
+                <div class="action-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </div>
+                <h3 class="action-title">Улучшить доходность</h3>
+                <p class="action-description">Найти возможности для повышения net доходности</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Payment calendar -->
+          <section class="section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Календарь выплат</h2>
+                <p class="section-subtitle">Ближайшие купоны и погашения</p>
+              </div>
+            </div>
+            <div id="dashboardCashFlow" class="timeline-chart"></div>
+          </section>
+
+          <!-- Portfolio analysis sections -->
+          <div class="grid-2">
+            <section class="card">
+              <div class="card-header">
+                <h3 class="card-title">Распределение по эмитентам</h3>
+              </div>
+              <div id="issuerAllocation" class="allocation-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <h3 class="card-title">Распределение по рейтингам</h3>
+              </div>
+              <div id="ratingAllocation" class="allocation-list"></div>
+            </section>
+          </div>
+
+          <!-- Risk summary -->
+          <section class="section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Анализ рисков</h2>
+                <p class="section-subtitle">Ключевые риск-метрики портфеля</p>
+              </div>
+            </div>
+            <div id="dashboardRiskSummary" class="stats-grid"></div>
+          </section>
+
+          <!-- Saved portfolios -->
+          <section class="section">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Сохраненные портфели</h2>
+                <p class="section-subtitle">Ваши портфельные сценарии</p>
+              </div>
+            </div>
+            <div id="dashboardPortfolios" class="portfolio-cards"></div>
+          </section>
+        </section>
+
+        <section id="builderView" class="view-section builder-page hidden">
+          <div class="layout-sidebar">
+            <!-- Sidebar with form -->
+            <aside class="sidebar">
+              <section class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Параметры подбора</h3>
+                  <p class="card-subtitle">Настройте критерии портфеля</p>
+                </div>
+
+                <form id="criteriaForm" class="form-stack">
+                  <div class="form-group">
+                    <label>
+                      Сумма инвестирования
+                      <input name="investment_amount" type="number" min="1000" step="1000" value="200000" />
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      Горизонт, лет
+                      <input name="investment_horizon_years" type="number" min="0.5" step="0.5" value="3" />
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      Целевая доходность, %
+                      <input name="target_yield" type="number" min="0" step="0.1" value="8" />
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      Минимальный рейтинг
+                      <select name="min_rating">
+                        <option>AAA</option>
+                        <option>AA</option>
+                        <option>A</option>
+                        <option selected>BBB</option>
+                        <option>BB</option>
+                        <option>B</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      Лимит на эмитента, %
+                      <input name="max_issuer_share" type="number" min="5" max="100" step="5" value="35" />
+                    </label>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      Налог, %
+                      <input name="tax_rate" type="number" min="0" max="100" step="1" value="13" />
+                    </label>
+                  </div>
+                  <button class="btn btn-primary" type="submit">Собрать портфель</button>
+                </form>
+              </section>
+
+              <section class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Управление</h3>
+                </div>
+                <div class="form-stack">
+                  <div class="form-group">
+                    <label>
+                      Название портфеля
+                      <input id="portfolioName" type="text" value="Мой облигационный портфель" />
+                    </label>
+                  </div>
+                  <div style="display: flex; gap: var(--space-2);">
+                    <button id="savePortfolioButton" class="btn btn-secondary" type="button" style="flex: 1;">Сохранить</button>
+                    <button id="importBrokerButton" class="btn btn-secondary" type="button" style="flex: 1;">Импорт</button>
+                  </div>
+                  <div class="form-group">
+                    <label>
+                      Сохраненные портфели
+                      <select id="savedPortfolioSelect"></select>
+                    </label>
+                  </div>
+                  <button id="loadPortfolioButton" class="btn btn-secondary" type="button">Открыть</button>
+                </div>
+              </section>
+            </aside>
+
+            <!-- Main content area -->
+            <div class="main-content">
+              <!-- Hero metrics -->
+              <section class="section">
+                <div class="metrics-primary">
+                  <div class="metric-primary">
+                    <span class="metric-label">Стоимость</span>
+                    <strong id="metricValue" class="metric-value text-4xl">—</strong>
+                    <span class="metric-note">Рыночная оценка</span>
+                  </div>
+                  <div class="metric-primary">
+                    <span class="metric-label">Net YTM</span>
+                    <strong id="metricYield" class="metric-value text-4xl">—</strong>
+                    <span class="metric-note">После налогов</span>
+                  </div>
+                  <div class="metric-primary">
+                    <span class="metric-label">Duration</span>
+                    <strong id="metricDuration" class="metric-value text-4xl">—</strong>
+                    <span class="metric-note">Процентный риск</span>
+                  </div>
+                  <div class="metric-primary">
+                    <span class="metric-label">Риск-флаги</span>
+                    <strong id="metricFlags" class="metric-value text-4xl">—</strong>
+                    <span class="metric-note">Точки внимания</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Portfolio composition -->
+              <section class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Состав портфеля</h3>
+                  <p class="card-subtitle">Подобранные облигации</p>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Бумага</th>
+                        <th class="align-right">Доля</th>
+                        <th class="align-right">Net YTM</th>
+                        <th>Погашение</th>
+                        <th class="align-right">Ликвидность</th>
+                        <th>Сигнал</th>
+                      </tr>
+                    </thead>
+                    <tbody id="positionsBody"></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- Charts -->
+              <div class="grid-2">
+                <section class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Доходность по бумагам</h3>
+                  </div>
+                  <div id="builderYieldChart" class="column-chart"></div>
+                </section>
+
+                <section class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Сроки погашения</h3>
+                  </div>
+                  <div id="builderMaturityChart" class="column-chart"></div>
+                </section>
+              </div>
+
+              <!-- Cash flow -->
+              <section class="card">
+                <div class="card-header">
+                  <h3 class="card-title">График выплат</h3>
+                  <p class="card-subtitle">Купоны по месяцам</p>
+                </div>
+                <div id="cashFlowChart" class="timeline-chart"></div>
+              </section>
+
+              <!-- Risk analysis -->
+              <section class="section">
+                <div class="section-header">
+                  <h2 class="section-title">Анализ рисков</h2>
+                </div>
+                <div id="builderRiskSummary" class="stats-grid"></div>
+              </section>
+
+              <!-- Risk flags -->
+              <section class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Риск-флаги</h3>
+                  <p class="card-subtitle">Выявленные проблемы</p>
+                </div>
+                <div id="riskList" class="event-list"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="catalogView" class="view-section catalog-page hidden">
+          <!-- Catalog Header -->
+          <section class="section">
+            <div class="section-header">
+              <div>
+                <h1 class="text-3xl">Каталог облигаций</h1>
+                <p class="text-secondary">Все доступные облигации с фильтрами и поиском</p>
+              </div>
+              <div class="catalog-controls">
+                <input
+                  id="catalogSearchInput"
+                  type="search"
+                  placeholder="Поиск по тикеру, эмитенту, ISIN"
+                  style="width: 320px;"
+                />
+              </div>
+            </div>
+
+            <!-- Filter chips -->
+            <div class="filter-chips">
+              <button class="filter-chip active" data-catalog-filter="all" type="button">Все</button>
+              <button class="filter-chip" data-catalog-filter="short" type="button">Короткие</button>
+              <button class="filter-chip" data-catalog-filter="yield" type="button">Высокая доходность</button>
+              <button class="filter-chip" data-catalog-filter="offer" type="button">С офертой</button>
+              <button class="filter-chip" data-catalog-filter="liquid" type="button">Ликвидные</button>
+              <button class="filter-chip" data-catalog-filter="quality" type="button">AAA / AA</button>
+            </div>
+          </section>
+
+          <!-- Highlight cards -->
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">Топ облигации</h2>
+            </div>
+            <div id="catalogHighlights" class="grid-4"></div>
+          </section>
+
+          <!-- Catalog table -->
+          <section class="card">
+            <div class="card-header">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 class="card-title">Все облигации</h3>
+                <div class="catalog-count" id="catalogResultCount" style="font-size: var(--text-sm); color: var(--text-tertiary);">—</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Бумага</th>
+                    <th>Эмитент</th>
+                    <th class="align-right">Цена</th>
+                    <th class="align-right">Купон</th>
+                    <th>Погашение</th>
+                    <th>Оферта</th>
+                    <th>Рейтинг</th>
+                    <th class="align-right">YTM</th>
+                    <th class="align-right">YTW</th>
+                    <th class="align-right">Ликвидность</th>
+                    <th>Сигнал</th>
+                  </tr>
+                </thead>
+                <tbody id="bondCatalogBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

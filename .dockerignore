@@ -1,0 +1,13 @@
+.git
+.gitignore
+**/.DS_Store
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.pycache_local
+frontend/node_modules
+frontend/dist
+backend/.venv

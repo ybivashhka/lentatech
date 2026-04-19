@@ -1,0 +1,6 @@
+/* DashboardEvents styles */
+.events {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

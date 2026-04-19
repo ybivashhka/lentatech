@@ -1,0 +1,115 @@
+.section {
+  padding: 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #dfe7ef;
+  box-shadow: 0 12px 28px rgba(31, 42, 61, 0.06);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.title {
+  margin: 0 0 4px;
+  color: #111827;
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.subtitle {
+  margin: 0;
+  color: #6b778c;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  padding: 18px;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid #dfe7ef;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.96), rgba(246, 249, 252, 0.9)),
+    linear-gradient(135deg, #f0f6f2 0%, #e8f0fb 100%);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  right: -28px;
+  top: -34px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: rgba(47, 111, 159, 0.08);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #b8c8d9;
+  box-shadow: 0 16px 32px rgba(31, 42, 61, 0.1);
+}
+
+.card:focus-visible {
+  outline: 3px solid rgba(47, 111, 159, 0.22);
+  outline-offset: 2px;
+}
+
+.icon {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2f6f9f;
+  border: 1px solid #dbe6f1;
+  box-shadow: 0 10px 20px rgba(47, 111, 159, 0.08);
+}
+
+.cardTitle {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 8px;
+  color: #182235;
+  font-size: 17px;
+  font-weight: 850;
+}
+
+.cardDescription {
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+  margin: 0;
+  color: #5b687a;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

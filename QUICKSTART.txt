@@ -1,0 +1,151 @@
+═══════════════════════════════════════════════════════════════
+  БЫСТРЫЙ СТАРТ - Lenta Bond Platform на eqwip.ru
+═══════════════════════════════════════════════════════════════
+
+📋 ЧТО БЫЛО ИСПРАВЛЕНО:
+  ✓ Авторизация (добавлен CORS)
+  ✓ Подключение к БД (инициализация при старте)
+  ✓ Интеграция фронтенда и бекенда
+  ✓ Health check с проверкой БД
+
+═══════════════════════════════════════════════════════════════
+
+🚀 ДЕПЛОЙ НА СЕРВЕР:
+
+1. Подключитесь к серверу:
+   ssh user@your-server-ip
+
+2. Перейдите в папку проекта:
+   cd /path/to/project/ear
+
+3. Запустите автоматический деплой:
+   sudo ./deploy.sh
+
+4. Проверьте работу:
+   ./check-status.sh
+
+5. Откройте в браузере:
+   https://eqwip.ru
+
+   Тестовый пользователь:
+   Email: admin@eqwip.ru
+   Пароль: admin123
+
+═══════════════════════════════════════════════════════════════
+
+🔧 ЛОКАЛЬНАЯ РАЗРАБОТКА:
+
+1. Запуск:
+   docker compose up -d
+
+2. Проверка:
+   ./test-local.sh
+
+3. Доступ:
+   Frontend: http://localhost:8080
+   Backend: http://localhost:8000
+   Health: http://localhost:8000/health
+
+═══════════════════════════════════════════════════════════════
+
+📊 ПОЛЕЗНЫЕ КОМАНДЫ:
+
+Просмотр логов:
+  docker compose logs -f
+  docker compose logs -f backend
+  docker compose logs -f frontend
+
+Перезапуск:
+  docker compose restart
+  docker compose restart backend
+
+Проверка состояния:
+  ./check-status.sh
+  ./diagnose.sh
+
+Остановка/Запуск:
+  docker compose down
+  docker compose up -d
+
+Создание пользователя:
+  ./create-user.sh
+
+Сброс пароля:
+  ./reset-password.sh
+
+═══════════════════════════════════════════════════════════════
+
+🐛 ЕСЛИ ЧТО-ТО НЕ РАБОТАЕТ:
+
+1. Быстрая диагностика:
+   ./diagnose.sh
+
+2. Проверка health check:
+   curl http://localhost:8000/health
+   
+   Должен вернуть: {"status":"ok","database":true}
+
+3. Если БД не подключена:
+   docker compose down
+   rm -f backend/data/auth.sqlite3
+   docker compose up -d
+
+4. Если авторизация не работает:
+   docker compose restart backend
+
+5. Полные логи:
+   docker compose logs -f backend
+
+═══════════════════════════════════════════════════════════════
+
+📁 СТРУКТУРА СКРИПТОВ:
+
+deploy.sh         - Автоматический деплой на сервер
+check-status.sh   - Проверка состояния системы
+diagnose.sh       - Диагностика проблем
+test-local.sh     - Тест локального запуска
+create-user.sh    - Создание пользователя
+reset-password.sh - Сброс пароля
+
+═══════════════════════════════════════════════════════════════
+
+🔐 БЕЗОПАСНОСТЬ:
+
+Смена SECRET_KEY:
+  1. python3 -c "import secrets; print(secrets.token_hex(32))"
+  2. nano .env
+  3. docker compose restart backend
+
+Смена пароля администратора:
+  ./reset-password.sh
+
+═══════════════════════════════════════════════════════════════
+
+✅ ПРОВЕРКА РАБОТЫ:
+
+Health check:
+  curl http://localhost:8000/health
+
+Регистрация:
+  curl -X POST http://localhost:8000/api/auth/register \
+    -H "Content-Type: application/json" \
+    -d '{"email":"test@test.com","username":"test","password":"test123"}'
+
+Вход:
+  curl -X POST http://localhost:8000/api/auth/login \
+    -H "Content-Type: application/json" \
+    -d '{"email":"test@test.com","password":"test123"}'
+
+═══════════════════════════════════════════════════════════════
+
+🎯 ГОТОВО!
+
+Теперь приложение должно работать на https://eqwip.ru с:
+  ✓ Рабочей авторизацией
+  ✓ Подключенной БД
+  ✓ Интеграцией фронтенда и бекенда
+  ✓ SSL сертификатом
+
+Удачи! 🚀
+
+═══════════════════════════════════════════════════════════════

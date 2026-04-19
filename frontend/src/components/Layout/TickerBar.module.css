@@ -1,0 +1,17 @@
+/* TickerBar styles */
+.ticker {
+  display: flex;
+  gap: 16px;
+  padding: 12px 24px;
+  background: #f8f9fb;
+  border-bottom: 1px solid #e2e8f0;
+  overflow-x: auto;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}

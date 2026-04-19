@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: ear-backend:latest
+    restart: unless-stopped
+    environment:
+      BOND_DATABASE_PATH: /app/data/bond_portfolio.sqlite3
+      BOND_AUTH_DATABASE_URL: sqlite:////app/data/auth.sqlite3
+      BOND_AUTH_SECRET_KEY: ${BOND_AUTH_SECRET_KEY:?BOND_AUTH_SECRET_KEY is required}
+      BOND_MOEX_BOARDS: TQCB,TQOB
+      BOND_MARKET_DATA_CACHE_TTL: "900"
+    volumes:
+      - ./backend/data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""
+    image: ear-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:80"

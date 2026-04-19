@@ -1,0 +1,49 @@
+[project]
+name = "bond-portfolio-service"
+version = "0.1.0"
+description = "MVP service for bond screening, portfolio construction, analytics, stress tests, and decision support."
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.110,<1",
+    "uvicorn[standard]>=0.27,<1",
+    "pydantic>=2.6,<3",
+    "httpx>=0.26,<1",
+    "sqlalchemy>=2.0,<3",
+    "bcrypt>=4.1,<5",
+    "pyjwt>=2.8,<3",
+    "email-validator>=2.1,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.8,<2",
+    "pytest>=8,<9",
+    "ruff>=0.3,<1",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"bond_portfolio_service.presentation.web" = ["*.html", "*.css", "*.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["UP045"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,69 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme-light.css';
+
+*, *::before, *::after {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f8f9fb;
+  color: #1a2332;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.5); }
+
+/* ─── Text selection ─── */
+::selection { background: rgba(91,127,199,0.2); color: #1a2332; }
+
+/* ─── Monospace ONLY for numbers ─── */
+.font-mono, .tabular-nums {
+  font-family: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Ticker animation ─── */
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track { animation: ticker-scroll 40s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+
+/* ─── Pulse dot ─── */
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse-ring 2s ease-out infinite;
+  opacity: 0.4;
+}
+
+/* ─── Row hover glow ─── */
+.bond-row:hover td { background: rgba(91,127,199,0.04); }
+.bond-row:hover td:first-child { border-left: 2px solid rgba(91,127,199,0.4); }
+
+/* ─── Number ticks (recharts) ─── */
+.recharts-cartesian-axis-tick text {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+  fill: #718096 !important;
+}
+.recharts-tooltip-wrapper { outline: none !important; }
